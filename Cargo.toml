@@ -14,6 +14,7 @@ serde = "1"
 
 [dev-dependencies]
 serde = { version = "1", features = ["derive"] }
+serde-inline-default = "0.2"
 serde_with = { version = "3", features = ["json"] }
 temp-env = "0.3"
 criterion = { version = "0.5", features = ["html_reports"] }

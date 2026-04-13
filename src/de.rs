@@ -869,6 +869,31 @@ mod tests {
         NonJSON(Vec<String>),
     }
 
+
+    #[test]
+    fn test_from_env_deserialize_nested_bool() {
+        #[serde_inline_default::serde_inline_default]
+        #[derive(Deserialize, PartialEq, Debug)]
+        struct Inner {
+            #[serde_inline_default("".to_string())]
+            string: String,
+            #[serde_inline_default(true)]
+            flag: bool,
+        }
+        #[derive(Deserialize, PartialEq, Debug)]
+        struct Outer {
+            inner: Inner,
+        }
+
+        temp_env::with_vars(vec![("INNER_STRING", Some("X"))], || {
+            let t: Outer = from_env().expect("must success");
+            assert_eq!(
+                t.inner.string,
+                "X".to_string()
+            )
+        });
+    }
+
     #[test]
     fn test_from_env_deserialize_any() {
         temp_env::with_vars(vec![("FOO", Some("X"))], || {
